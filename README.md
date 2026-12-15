@@ -1,10 +1,20 @@
-# CAD 转 PDF · cad-to-pdf
+# CAD 批量转 PDF
 
-**2026-12-15 · v1.0.0**　[技能入口](SKILL.md) · [更新记录](CHANGELOG.md) · [配置示例](#profile)
+**Mac 版 AutoCAD 2026** · Python 3.11+ · v1.0.0（2026-12-15 发布） · [文档更新 2026-12-16](CHANGELOG.md)
 
-在 Mac 上把一份 DWG 模型空间里的多张图纸导出为独立 PDF。AutoCAD 只打开一次临时副本，按图框连续打印。结果包含编号分图、带分组书签的合订本、独立 PDF 压缩包和出图记录。
+一份 DWG 里排了多张图纸时，可以按图框一次导出。脚本在 AutoCAD 中打开原图的临时副本，按图签命名，生成独立 A3 PDF、带分组书签的合订本、分图 ZIP 和出图记录。
 
-**For AI agents** · Install this repository as `cad-to-pdf` and load [SKILL.md](SKILL.md), or run the [local CLI](#cli). Requires a macOS desktop running AutoCAD 2026 with GUI automation permissions, Python 3.11+ and PyMuPDF. Output is one JSON object on stdout. A GitHub URL alone cannot run AutoCAD on a remote agent.
+[首次安装](#安装) · [命令行示例](#cli) · [自定义图名](#profile) · [AI 助手使用说明](SKILL.md)
+
+## 先确认要导出哪几张
+
+例如，图纸排成两行，每行四张。安装后可以直接告诉本机的 AI 助手：
+
+> 先识别 DWG 里的图框，把前两排、每排前四张的图名列给我。确认共 8 张后，再按图签命名并导出 PDF。
+
+习惯用终端时，先运行下方的 `--inspect --all` 查看图框，再用 `--rows 1-2 --columns 1-4 --expected 8` 限定范围。张数不符时，程序会在打印前停下。图纸须位于模型空间，布局空间暂不支持。
+
+**接入 AI 助手**　将本仓库安装为 `cad-to-pdf` 技能并加载 [SKILL.md](SKILL.md)，或从本机调用[命令行工具](#cli)。需要能控制 AutoCAD 图形界面的本地会话和 PyMuPDF，远程聊天窗口仅凭链接无法出图。脚本向标准输出写入一条 JSON 结果。
 
 ## 安装
 
