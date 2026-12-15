@@ -1,0 +1,7 @@
+interface:
+  display_name: "CAD 转 PDF"
+  short_description: "在 Mac 上按图框批量导出 DWG，生成分图、书签合订本与 ZIP"
+  default_prompt: "使用 $cad-to-pdf 将这份 DWG 按图框分别命名并导出 PDF。"
+
+policy:
+  allow_implicit_invocation: true
